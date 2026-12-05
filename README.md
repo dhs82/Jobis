@@ -11,8 +11,8 @@
 <p align="center">
   <a href="#tech-stack">기술 구성</a> &nbsp;·&nbsp;
   <a href="#features">지원 흐름</a> &nbsp;·&nbsp;
-  <a href="#gallery">화면 기획</a> &nbsp;·&nbsp;
-  <a href="#architecture">시스템 구조</a> &nbsp;·&nbsp;
+  <a href="#screenshots">실행 화면</a> &nbsp;·&nbsp;
+  <a href="#architecture">기술 아키텍처</a> &nbsp;·&nbsp;
   <a href="#decisions">설계 결정</a> &nbsp;·&nbsp;
   <a href="#documentation">발표·문서</a>
 </p>
@@ -48,9 +48,27 @@
 
 **경험 저장 예시** &nbsp; ‘내 경험’에서 제목과 본문을 기록하고 역할·행동·결과를 덧붙입니다. 다른 창에서 같은 기록을 바꿨다면, 입력한 내용을 유지한 상태에서 최신본과 비교합니다. [경험 등록·저장 흐름](docs/experience-storage.md)
 
+<a id="screenshots"></a>
+
+## 03. 실행 화면
+
+예시 기업의 공고를 사용한 포트폴리오 시연입니다. 홈에서 직무를 검색하고 공고를 선택하면, 해당 지원 건의 PC 연결 상태와 진행 기록을 볼 수 있습니다.
+
+### 공고 검색
+
+<a href="docs/assets/readme/demo-home.jpg"><img src="docs/assets/readme/demo-home.jpg" alt="검색창 아래에 지원 준비 메뉴와 최근 채용공고가 표시된 Jobis 홈" width="100%"></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>공고 선택</strong><br><a href="docs/assets/readme/demo-posting.jpg"><img src="docs/assets/readme/demo-posting.jpg" alt="공고 목록에서 플랫폼 개발 직무를 선택한 뒤 마감일과 지원 버튼을 확인하는 화면" width="100%"></a></td>
+    <td width="50%" valign="top"><strong>지원 진행</strong><br><a href="docs/assets/readme/demo-progress.jpg"><img src="docs/assets/readme/demo-progress.jpg" alt="선택한 공고의 PC 연결 상태와 지원 단계별 진행 기록" width="100%"></a></td>
+  </tr>
+</table>
+
 <a id="gallery"></a>
 
-## 03. 화면 기획과 발표 자료
+<details>
+<summary>초기 화면 기획과 발표 자료 보기</summary>
 
 초기 기획안의 네 화면입니다. 공고 탐색에서 경험 정리, 자기소개서 편집, 지원 실행 현황으로 이어지는 동선을 한 장에 담았습니다.
 
@@ -58,9 +76,16 @@
 
 [초기 프로젝트 계획서](docs/planning/README.md) · [1차 발표 슬라이드 내려받기](docs/presentations/S15P31B103_1차_발표.pptx) · [발표용 이미지](docs/presentations/assets) · [로고와 아이콘](apps/web/public/brand)
 
+</details>
+
 <a id="architecture"></a>
 
-## 04. 중앙 서버와 사용자 PC의 역할
+## 04. 기술 아키텍처
+
+<a href="docs/assets/readme/architecture.png"><img src="docs/assets/readme/architecture.png" alt="Next.js가 Spring Boot와 MySQL로 지원 건을 관리하고, 사용자 PC의 Electron이 승인된 작업을 받아 Playwright로 입력하는 Jobis 아키텍처" width="100%"></a>
+
+<details>
+<summary>요청 흐름을 Mermaid로 보기</summary>
 
 ```mermaid
 flowchart LR
@@ -70,6 +95,10 @@ flowchart LR
     P["연결된 PC 앱"] <-->|"작업 수신 · 결과 보고"| C
     P --> B["사용자 PC의 채용 사이트 브라우저"]
 ```
+
+도식에 사용한 아이콘 · [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) · [Simple Icons](https://github.com/simple-icons/simple-icons/tree/13.21.0)
+
+</details>
 
 중앙 서버는 이력·문서의 버전과 승인 기록을 관리합니다. 채용 사이트의 로그인과 추가 인증은 사용자 PC에서 처리하고, 브라우저 세션도 PC에 보관하도록 설계했습니다. 저장 결과가 불확실하면 상태를 다시 확인합니다. [시스템 설계서](docs/system-design.md)
 
